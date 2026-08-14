@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -39,6 +40,13 @@ def _summary(pivot: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def _display_width(value: object) -> int:
+    """全角文字を2文字ぶんとして数えた表示幅。"""
+    if value is None:
+        return 0
+    return sum(2 if unicodedata.east_asian_width(ch) in "WFA" else 1 for ch in str(value))
+
+
 def _style_header(sheet) -> None:
     for cell in sheet[1]:
         cell.font = HEADER_FONT
@@ -46,8 +54,8 @@ def _style_header(sheet) -> None:
         cell.alignment = Alignment(horizontal="center")
     sheet.freeze_panes = "B2"
     for column in sheet.columns:
-        width = max(len(str(c.value)) if c.value is not None else 0 for c in column)
-        sheet.column_dimensions[column[0].column_letter].width = min(max(width + 4, 12), 40)
+        width = max(_display_width(c.value) for c in column)
+        sheet.column_dimensions[column[0].column_letter].width = min(max(width + 4, 12), 46)
 
 
 def build_report(conn: sqlite3.Connection, out_path: str | Path | None = None) -> Path:
@@ -57,13 +65,24 @@ def build_report(conn: sqlite3.Connection, out_path: str | Path | None = None) -
         raise ValueError("履歴データがありません。先に価格を取得してください")
 
     pivot = raw.pivot_table(index="checked", columns="name", values="price")
+    pivot.index.name = "日付"
+    pivot.columns.name = None
     summary = _summary(pivot)
+    summary.index.name = "商品名"
     out_path = Path(out_path) if out_path is not None else default_output_path()
 
     with pd.ExcelWriter(out_path, engine="openpyxl") as writer:
         summary.to_excel(writer, sheet_name="サマリー")
         pivot.to_excel(writer, sheet_name="価格推移")
-        raw.to_excel(writer, sheet_name="生データ", index=False)
+        raw.rename(
+            columns={
+                "name": "商品名",
+                "url": "URL",
+                "price": "価格",
+                "error": "エラー",
+                "checked": "取得日",
+            }
+        ).to_excel(writer, sheet_name="生データ", index=False)
 
         sheet = writer.sheets["サマリー"]
         _style_header(sheet)
