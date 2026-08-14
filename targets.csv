@@ -1,0 +1,3 @@
+name,url,selector
+サンプル商品A,https://example.com/items/1,.price-value
+サンプル商品B,https://example.com/items/2,#price

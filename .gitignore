@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+price_report_*.xlsx
+build/
+dist/
+*.spec
+.DS_Store
