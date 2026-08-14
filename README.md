@@ -20,7 +20,7 @@ EC サイトの商品価格を定期的に取得し、履歴を蓄積して **�
 ## セットアップ
 
 ```bash
-git clone https://github.com/YOUR_ACCOUNT/ec-price-tracker-lite.git
+git clone https://github.com/syunnjack/ec-price-tracker-lite-.git
 cd ec-price-tracker-lite
 pip install -r requirements.txt
 ```

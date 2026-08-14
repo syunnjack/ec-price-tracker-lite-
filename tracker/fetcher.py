@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 from .models import PriceRecord, Target
 
-HEADERS = {"User-Agent": "ec-price-tracker-lite/1.0 (+https://github.com/YOUR_ACCOUNT/ec-price-tracker-lite)"}
+HEADERS = {"User-Agent": "ec-price-tracker-lite/1.0 (+https://github.com/syunnjack/ec-price-tracker-lite-)"}
 
 ProgressCallback = Callable[[int, int, str], None]
 
