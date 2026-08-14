@@ -99,14 +99,13 @@ pyinstaller --noconsole --onefile --name ec-price-tracker main.py
 
 ## 完成版・関連リンク
 
-このリポジトリは記事用の簡易版です。GUI 付き exe・Excel テンプレート・操作解説動画をセットにした完成版と、業務に合わせたカスタマイズ開発を提供しています。
+このリポジトリは記事用の簡易版です。README・サンプル CSV・Excel レポート見本をまとめた配布パッケージ（ソース同梱）と、業務に合わせたカスタマイズ開発を提供しています。
 
-- **完成版ツール（BOOTH）**: https://YOUR_SHOP.booth.pm/items/XXXXXXX
-  Windows 用 exe（Python インストール不要）、Excel テンプレート、サンプル CSV、操作解説動画付き
-- **業務に合わせたカスタマイズ開発のご相談（ココナラ）**: https://coconala.com/services/XXXXXXX
-  監視対象の追加、API 連携、定時自動実行、別業務への応用などを個別に承っています
+- **配布パッケージ（BOOTH）**: https://wangan-base.booth.pm/items/8714957
+  ソース一式（GUI / CLI）、記入例入りサンプル CSV、Excel レポート出力見本、導入手順つき README
 - **実装解説記事（Zenn）**: https://zenn.dev/chitamaru/articles/57c466365f7c2e
-- **業務自動化の進め方（note）**: https://note.com/YOUR_ACCOUNT
+
+カスタマイズのご相談は BOOTH のメッセージ機能からお願いします。
 
 ## ライセンス
 
