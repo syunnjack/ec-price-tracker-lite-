@@ -105,7 +105,7 @@ pyinstaller --noconsole --onefile --name ec-price-tracker main.py
   Windows 用 exe（Python インストール不要）、Excel テンプレート、サンプル CSV、操作解説動画付き
 - **業務に合わせたカスタマイズ開発のご相談（ココナラ）**: https://coconala.com/services/XXXXXXX
   監視対象の追加、API 連携、定時自動実行、別業務への応用などを個別に承っています
-- **実装解説記事（Zenn）**: https://zenn.dev/YOUR_ACCOUNT
+- **実装解説記事（Zenn）**: https://zenn.dev/chitamaru/articles/57c466365f7c2e
 - **業務自動化の進め方（note）**: https://note.com/YOUR_ACCOUNT
 
 ## ライセンス
