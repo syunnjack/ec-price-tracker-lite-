@@ -1,0 +1,80 @@
+{% extends '@admin/default_frame.twig' %}
+
+{% set menus = ['chitamaru_price_tracker', 'chitamaru_price_tracker_log'] %}
+
+{% block title %}価格トラッカー{% endblock %}
+{% block sub_title %}価格履歴{% endblock %}
+
+{% block main %}
+    <div class="c-contentsArea__cols">
+        <div class="c-contentsArea__primaryCol">
+            <div class="c-primaryCol">
+                <div class="card rounded border-0 mb-4">
+                    <div class="card-header">
+                        <form method="get" action="{{ url('chitamaru_price_tracker_admin_log') }}">
+                            <div class="row align-items-center">
+                                <div class="col-auto">
+                                    <select class="form-control" name="target_id">
+                                        <option value="">すべての対象</option>
+                                        {% for Target in Targets %}
+                                            <option value="{{ Target.id }}"{% if search_data.Target is defined and search_data.Target.id == Target.id %} selected{% endif %}>{{ Target.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-auto">
+                                    <input class="form-control" type="date" name="date_start" value="{{ search_data.date_start is defined ? search_data.date_start|date('Y-m-d') : '' }}">
+                                </div>
+                                <div class="col-auto">〜</div>
+                                <div class="col-auto">
+                                    <input class="form-control" type="date" name="date_end" value="{{ search_data.date_end is defined ? search_data.date_end|date('Y-m-d') : '' }}">
+                                </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-ec-conversion" type="submit">検索</button>
+                                </div>
+                                <div class="col-auto ms-auto">
+                                    <a class="btn btn-ec-regular" href="{{ url('chitamaru_price_tracker_admin_log_export', {type: 'raw'})|raw }}?{{ app.request.queryString }}">生データCSV</a>
+                                    <a class="btn btn-ec-regular" href="{{ url('chitamaru_price_tracker_admin_log_export', {type: 'trend'})|raw }}?{{ app.request.queryString }}">価格推移CSV</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if Logs is empty %}
+                            <div class="p-4">履歴がありません。「収集対象」画面の「今すぐ収集」を実行してください。</div>
+                        {% else %}
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="pt-2 pb-2 ps-3">収集日時</th>
+                                        <th class="pt-2 pb-2">対象名</th>
+                                        <th class="pt-2 pb-2 text-end">価格</th>
+                                        <th class="pt-2 pb-2">ステータス</th>
+                                        <th class="pt-2 pb-2">内容</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for Log in Logs %}
+                                        <tr>
+                                            <td class="align-middle ps-3">{{ Log.collectedAt|date('Y/m/d H:i') }}</td>
+                                            <td class="align-middle">{{ Log.target.name }}</td>
+                                            <td class="align-middle text-end">{{ Log.price is not null ? Log.price|number_format : '-' }}</td>
+                                            <td class="align-middle">
+                                                {% if Log.status == 'success' %}
+                                                    <span class="badge bg-success">成功</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">エラー</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="align-middle">{{ Log.status == 'success' ? Log.rawText : Log.message }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="text-muted">CSVはBOM付きUTF-8で出力されるため, Excelでそのまま開けます。表示は最新500件までです（CSVは検索条件に一致する全件を出力します）。</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

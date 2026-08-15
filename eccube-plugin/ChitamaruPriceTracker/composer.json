@@ -1,0 +1,13 @@
+{
+  "name": "chitamaru/price-tracker",
+  "version": "1.0.0",
+  "description": "競合サイトの販売価格を管理画面から収集し, 履歴とCSVレポートを出力するプラグイン",
+  "type": "eccube-plugin",
+  "license": "MIT",
+  "require": {
+    "ec-cube/plugin-installer": "~0.0.7 || ^2.0"
+  },
+  "extra": {
+    "code": "ChitamaruPriceTracker"
+  }
+}

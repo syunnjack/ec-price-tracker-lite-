@@ -1,0 +1,68 @@
+{% extends '@admin/default_frame.twig' %}
+
+{% set menus = ['chitamaru_price_tracker', 'chitamaru_price_tracker_target'] %}
+
+{% block title %}価格トラッカー{% endblock %}
+{% block sub_title %}収集対象{% endblock %}
+
+{% block main %}
+    <div class="c-contentsArea__cols">
+        <div class="c-contentsArea__primaryCol">
+            <div class="c-primaryCol">
+                <div class="card rounded border-0 mb-4">
+                    <div class="card-header">
+                        <div class="row justify-content-between align-items-center">
+                            <div class="col-auto"><span>収集対象一覧（{{ Targets|length }}件）</span></div>
+                            <div class="col-auto">
+                                <a class="btn btn-ec-regular" href="{{ url('chitamaru_price_tracker_admin_target_new') }}">新規登録</a>
+                                <form method="post" action="{{ url('chitamaru_price_tracker_admin_collect') }}" class="d-inline">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('_token') }}">
+                                    <button class="btn btn-ec-conversion" type="submit">今すぐ収集</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if Targets is empty %}
+                            <div class="p-4">収集対象が登録されていません。「新規登録」から競合の商品ページURLとCSSセレクタを登録してください。</div>
+                        {% else %}
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th class="pt-2 pb-2 ps-3">表示順</th>
+                                        <th class="pt-2 pb-2">対象名</th>
+                                        <th class="pt-2 pb-2">URL</th>
+                                        <th class="pt-2 pb-2">CSSセレクタ</th>
+                                        <th class="pt-2 pb-2">収集</th>
+                                        <th class="pt-2 pb-2"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for Target in Targets %}
+                                        <tr>
+                                            <td class="align-middle ps-3">{{ Target.sortNo }}</td>
+                                            <td class="align-middle">{{ Target.name }}</td>
+                                            <td class="align-middle"><a href="{{ Target.url }}" target="_blank" rel="noopener noreferrer">{{ Target.url|slice(0, 60) }}</a></td>
+                                            <td class="align-middle"><code>{{ Target.selector }}</code></td>
+                                            <td class="align-middle">{{ Target.enabled ? '有効' : '無効' }}</td>
+                                            <td class="align-middle text-end pe-3">
+                                                <a class="btn btn-ec-actionIcon" href="{{ url('chitamaru_price_tracker_admin_target_edit', {id: Target.id}) }}">編集</a>
+                                                <form method="post" action="{{ url('chitamaru_price_tracker_admin_target_delete', {id: Target.id}) }}" class="d-inline"
+                                                      onsubmit="return confirm('{{ Target.name }} を削除します。よろしいですか？');">
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('_token') }}">
+                                                    <button class="btn btn-ec-actionIcon" type="submit">削除</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="text-muted">収集対象サイトの利用規約・robots.txt を確認のうえ, 許可された範囲でご利用ください。収集頻度は1日1回程度を推奨します。</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
