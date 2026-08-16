@@ -5,6 +5,7 @@ namespace Plugin\ChitamaruPriceTracker\Controller\Admin;
 use Eccube\Controller\AbstractController;
 use Plugin\ChitamaruPriceTracker\Entity\PriceTarget;
 use Plugin\ChitamaruPriceTracker\Form\Type\Admin\PriceTargetType;
+use Plugin\ChitamaruPriceTracker\Repository\PriceLogRepository;
 use Plugin\ChitamaruPriceTracker\Repository\PriceTargetRepository;
 use Plugin\ChitamaruPriceTracker\Service\CollectService;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Template;
@@ -19,13 +20,22 @@ class PriceTargetController extends AbstractController
     protected $targetRepository;
 
     /**
+     * @var PriceLogRepository
+     */
+    protected $logRepository;
+
+    /**
      * @var CollectService
      */
     protected $collectService;
 
-    public function __construct(PriceTargetRepository $targetRepository, CollectService $collectService)
-    {
+    public function __construct(
+        PriceTargetRepository $targetRepository,
+        PriceLogRepository $logRepository,
+        CollectService $collectService
+    ) {
         $this->targetRepository = $targetRepository;
+        $this->logRepository = $logRepository;
         $this->collectService = $collectService;
     }
 
@@ -77,6 +87,7 @@ class PriceTargetController extends AbstractController
     {
         $this->isTokenValid();
 
+        $this->logRepository->deleteByTarget($Target);
         $this->entityManager->remove($Target);
         $this->entityManager->flush();
         $this->addSuccess('削除しました。', 'admin');

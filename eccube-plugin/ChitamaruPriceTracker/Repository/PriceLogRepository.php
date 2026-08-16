@@ -34,6 +34,23 @@ class PriceLogRepository extends AbstractRepository
     }
 
     /**
+     * 対象に紐づく履歴を削除する.
+     *
+     * DBの外部キー制約が有効でない環境(SQLite等)でも孤児レコードが残らないようにする.
+     *
+     * @return int 削除件数
+     */
+    public function deleteByTarget(PriceTarget $Target)
+    {
+        return $this->createQueryBuilder('l')
+            ->delete()
+            ->where('l.Target = :Target')
+            ->setParameter('Target', $Target)
+            ->getQuery()
+            ->execute();
+    }
+
+    /**
      * @return QueryBuilder
      */
     public function getQueryBuilderBySearchData(array $searchData = [])
