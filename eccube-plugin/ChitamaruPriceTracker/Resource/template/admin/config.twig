@@ -1,0 +1,80 @@
+{% extends '@admin/default_frame.twig' %}
+
+{% set menus = ['chitamaru_price_tracker', 'chitamaru_price_tracker_config'] %}
+
+{% block title %}価格トラッカー{% endblock %}
+{% block sub_title %}設定{% endblock %}
+
+{% form_theme form '@admin/Form/bootstrap_4_horizontal_layout.html.twig' %}
+
+{% block main %}
+    <form role="form" method="post">
+        {{ form_widget(form._token) }}
+        <div class="c-contentsArea__cols">
+            <div class="c-contentsArea__primaryCol">
+                <div class="c-primaryCol">
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header"><span>収集の動作設定</span></div>
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-3"><span>リクエスト間隔(秒)</span><span class="badge bg-primary ml-1">必須</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.request_interval) }}
+                                    {{ form_errors(form.request_interval) }}
+                                    <small class="form-text text-muted">対象サイトへの負荷を避けるため, 1件ごとにこの秒数だけ待機します。</small>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>タイムアウト(秒)</span><span class="badge bg-primary ml-1">必須</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.timeout) }}
+                                    {{ form_errors(form.timeout) }}
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>User-Agent</span><span class="badge bg-primary ml-1">必須</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.user_agent) }}
+                                    {{ form_errors(form.user_agent) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header"><span>ご利用にあたっての注意</span></div>
+                        <div class="card-body">
+                            <ul class="mb-0">
+                                <li>収集対象サイトの利用規約・robots.txt を必ず確認し, 許可された範囲で利用してください。</li>
+                                <li>すべてのサイトからの取得を保証するものではありません(JavaScriptで価格を描画するサイト, アクセス制限のあるサイトなどは取得できません)。</li>
+                                <li>対象サイトのHTMLが変更された場合, CSSセレクタの再設定が必要です。</li>
+                                <li>収集頻度は1日1回程度を推奨します。</li>
+                                <li>収集したデータの再配布は行わないでください。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="c-conversionArea">
+            <div class="c-conversionArea__container">
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-6">
+                        <div class="c-conversionArea__leftBlockItem">
+                            <a class="c-baseLink" href="{{ url('chitamaru_price_tracker_admin_target') }}">
+                                <i class="fa fa-backward" aria-hidden="true"></i>
+                                <span>収集対象一覧</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="row align-items-center justify-content-end">
+                            <div class="col-auto">
+                                <button class="btn btn-ec-conversion px-5" type="submit">登録</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}

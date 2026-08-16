@@ -1,0 +1,89 @@
+{% extends '@admin/default_frame.twig' %}
+
+{% set menus = ['chitamaru_price_tracker', 'chitamaru_price_tracker_target'] %}
+
+{% block title %}価格トラッカー{% endblock %}
+{% block sub_title %}収集対象{{ is_new ? '登録' : '編集' }}{% endblock %}
+
+{% form_theme form '@admin/Form/bootstrap_4_horizontal_layout.html.twig' %}
+
+{% block main %}
+    <form role="form" method="post">
+        {{ form_widget(form._token) }}
+        <div class="c-contentsArea__cols">
+            <div class="c-contentsArea__primaryCol">
+                <div class="c-primaryCol">
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header"><span>収集対象</span></div>
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-3"><span>対象名</span><span class="badge bg-primary ml-1">必須</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.name) }}
+                                    {{ form_errors(form.name) }}
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>商品ページURL</span><span class="badge bg-primary ml-1">必須</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.url) }}
+                                    {{ form_errors(form.url) }}
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>CSSセレクタ</span><span class="badge bg-primary ml-1">必須</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.selector) }}
+                                    {{ form_errors(form.selector) }}
+                                    <small class="form-text text-muted">価格が表示されている要素のCSSセレクタ（例: <code>.price</code>, <code>#sale-price span</code>）。ブラウザの検証ツールで「Copy selector」した値が使えます。</small>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>メモ</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.memo) }}
+                                    {{ form_errors(form.memo) }}
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>表示順</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.sort_no) }}
+                                    {{ form_errors(form.sort_no) }}
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-3"><span>収集対象</span></div>
+                                <div class="col mb-2">
+                                    {{ form_widget(form.enabled) }}
+                                    {{ form_errors(form.enabled) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="c-conversionArea">
+            <div class="c-conversionArea__container">
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-6">
+                        <div class="c-conversionArea__leftBlockItem">
+                            <a class="c-baseLink" href="{{ url('chitamaru_price_tracker_admin_target') }}">
+                                <i class="fa fa-backward" aria-hidden="true"></i>
+                                <span>収集対象一覧</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="row align-items-center justify-content-end">
+                            <div class="col-auto">
+                                <button class="btn btn-ec-conversion px-5" type="submit">登録</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}
